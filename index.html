@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perundurai Health Care - Doctor Appointment</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f2f7ff}
+header{background:#0d6efd;color:#fff;padding:20px;text-align:center}
+header h1{font-size:28px}
+header p{margin-top:5px}
+nav{background:#fff;padding:12px;text-align:center;box-shadow:0 2px 5px #ddd}
+nav a{margin:0 15px;color:#0d6efd;text-decoration:none;font-weight:bold}
+.hero{background:#e7f0ff;padding:30px 20px;text-align:center}
+.hero h2{font-size:24px;color:#222}
+.hero p{margin:10px 0;color:#555}
+.hero button{background:#0d6efd;color:#fff;border:none;padding:12px 25px;border-radius:8px;font-size:16px;cursor:pointer}
+.container{max-width:1000px;margin:auto;padding:20px}
+h3{margin:20px 0 10px;color:#0d6efd}
+.doctors{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px}
+.card{background:#fff;padding:15px;border-radius:12px;text-align:center;box-shadow:0 2px 8px #ddd}
+.card img{width:90px;height:90px;border-radius:50%;object-fit:cover}
+.card h4{margin:10px 0 5px}
+.card p{color:#666;font-size:14px}
+.card button{margin-top:10px;background:#198754;color:#fff;border:none;padding:8px 15px;border-radius:6px;cursor:pointer}
+.form-box{background:#fff;padding:20px;border-radius:12px;box-shadow:0 2px 8px #ddd;margin-top:20px}
+.form-box input,.form-box select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
+.form-box button{width:100%;background:#0d6efd;color:#fff;padding:13px;border:none;border-radius:8px;font-size:16px;cursor:pointer}
+.tips{background:#fff;padding:20px;border-radius:12px;margin-top:20px}
+.tips li{margin:8px 0;color:#444}
+footer{background:#222;color:#fff;text-align:center;padding:15px;margin-top:30px}
+@media(max-width:600px){.doctors{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>🏥 Perundurai Health Care</h1>
+<p>Doctor Appointment - Easy & Fast | Soleswarar Kovil Near, Perundurai</p>
+</header>
+<nav>
+<a href="#">Home</a>
+<a href="#doctors">Doctors</a>
+<a href="#book">Book Appointment</a>
+<a href="#tips">Health Tips</a>
+</nav>
+<div class="hero">
+<h2>Doctor-a Paakanuma? Veetula irundhe Book Pannunga!</h2>
+<p>No Queue, No Waiting - 2 Nimishathula Appointment Book Pannalam</p>
+<button onclick="document.getElementById('book').scrollIntoView()">Book Appointment Now</button>
+</div>
+<div class="container">
+<h3 id="doctors">👨‍⚕️ Our Doctors</h3>
+<div class="doctors">
+<div class="card">
+<img src="https://via.placeholder.com/90" alt="Doctor">
+<h4>Dr. Kumar - General</h4>
+<p>Fees: ₹200 | Time: 9 AM - 1 PM</p>
+<p>⭐ 4.8 | 10 Years Experience</p>
+<button onclick="selectDoctor('Dr. Kumar - General')">Book</button>
+</div>
+<div class="card">
+<img src="https://via.placeholder.com/90" alt="Doctor">
+<h4>Dr. Priya - Child Care</h4>
+<p>Fees: ₹300 | Time: 4 PM - 7 PM</p>
+<p>⭐ 4.9 | 8 Years Experience</p>
+<button onclick="selectDoctor('Dr. Priya - Child Care')">Book</button>
+</div>
+<div class="card">
+<img src="https://via.placeholder.com/90" alt="Doctor">
+<h4>Dr. Raj - Dental</h4>
+<p>Fees: ₹250 | Time: 10 AM - 5 PM</p>
+<p>⭐ 4.7 | 12 Years Experience</p>
+<button onclick="selectDoctor('Dr. Raj - Dental')">Book</button>
+</div>
+</div>
+<div class="form-box" id="book">
+<h3>📝 Book Appointment</h3>
+<form onsubmit="bookNow(event)">
+<input type="text" id="name" placeholder="Unga Peru - Your Name" required>
+<input type="tel" id="phone" placeholder="Phone Number" required>
+<select id="doctor" required>
+<option value="">Doctor-a Select Pannunga</option>
+<option>Dr. Kumar - General</option>
+<option>Dr. Priya - Child Care</option>
+<option>Dr. Raj - Dental</option>
+</select>
+<input type="date" id="date" required>
+<select id="time" required>
+<option value="">Time Select Pannunga</option>
+<option>09:00 AM - 10:00 AM</option>
+<option>10:00 AM - 11:00 AM</option>
+<option>04:00 PM - 05:00 PM</option>
+<option>05:00 PM - 06:00 PM</option>
+</select>
+<button type="submit">Confirm Appointment ✅</button>
+</form>
+<p id="msg" style="color:green;text-align:center;margin-top:10px;font-weight:bold"></p>
+</div>
+<div class="tips" id="tips">
+<h3>💡 Health Tips</h3>
+<ul>
+<li>Daily 8 glass thanni kudinga</li>
+<li>Sugar, BP irukravanga daily nadai payirchi pannunga</li>
+<li>Kaichal vandha thana marundhu edukkadhinga, doctor-a paarunga</li>
+</ul>
+</div>
+</div>
+<footer>
+<p>📍 Agraharam Street, Near Soleswarar Temple, Perundurai - 638052 | 📞 99423 99930</p>
+<p>Emergency: 108 | Open: 9 AM - 8 PM</p>
+</footer>
+<script>
+function selectDoctor(name){
+document.getElementById('doctor').value = name;
+document.getElementById('book').scrollIntoView();
+}
+function bookNow(e){
+e.preventDefault();
+let name = document.getElementById('name').value;
+let doc = document.getElementById('doctor').value;
+let date = document.getElementById('date').value;
+document.getElementById('msg').innerText = "Vanakkam " + name + "! " + doc + " ku " + date + " aniki Appointment Book Aachu ✅";
+alert("Appointment Success! Doctor will call you.");
+}
+</script>
+</body>
+</html>
