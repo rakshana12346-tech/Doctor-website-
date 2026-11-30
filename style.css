@@ -1,0 +1,147 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+body{
+  background:#f2f7ff;
+  color:#222;
+}
+header{
+  background:#0d6efd;
+  color:#fff;
+  padding:20px;
+  text-align:center;
+}
+header h1{
+  font-size:28px;
+}
+header p{
+  margin-top:5px;
+  font-size:14px;
+}
+nav{
+  background:#fff;
+  padding:12px;
+  text-align:center;
+  box-shadow:0 2px 5px #ddd;
+}
+nav a{
+  margin:0 15px;
+  color:#0d6efd;
+  text-decoration:none;
+  font-weight:bold;
+}
+.hero{
+  background:#e7f0ff;
+  padding:30px 20px;
+  text-align:center;
+}
+.hero h2{
+  font-size:24px;
+  color:#222;
+}
+.hero p{
+  margin:10px 0;
+  color:#555;
+}
+.hero button{
+  background:#0d6efd;
+  color:#fff;
+  border:none;
+  padding:12px 25px;
+  border-radius:8px;
+  font-size:16px;
+  cursor:pointer;
+}
+.container{
+  max-width:1000px;
+  margin:auto;
+  padding:20px;
+}
+h3{
+  margin:20px 0 10px;
+  color:#0d6efd;
+}
+.doctors{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:15px;
+}
+.card{
+  background:#fff;
+  padding:15px;
+  border-radius:12px;
+  text-align:center;
+  box-shadow:0 2px 8px #ddd;
+}
+.card img{
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  object-fit:cover;
+}
+.card h4{
+  margin:10px 0 5px;
+}
+.card p{
+  color:#666;
+  font-size:14px;
+}
+.card button{
+  margin-top:10px;
+  background:#198754;
+  color:#fff;
+  border:none;
+  padding:8px 15px;
+  border-radius:6px;
+  cursor:pointer;
+}
+.form-box{
+  background:#fff;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 2px 8px #ddd;
+  margin-top:20px;
+}
+.form-box input,
+.form-box select{
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border:1px solid #ccc;
+  border-radius:8px;
+}
+.form-box button{
+  width:100%;
+  background:#0d6efd;
+  color:#fff;
+  padding:13px;
+  border:none;
+  border-radius:8px;
+  font-size:16px;
+  cursor:pointer;
+}
+.tips{
+  background:#fff;
+  padding:20px;
+  border-radius:12px;
+  margin-top:20px;
+}
+.tips li{
+  margin:8px 0;
+  color:#444;
+}
+footer{
+  background:#222;
+  color:#fff;
+  text-align:center;
+  padding:15px;
+  margin-top:30px;
+}
+@media(max-width:600px){
+  .doctors{
+    grid-template-columns:1fr;
+  }
+}
